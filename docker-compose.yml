@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/var/www/html
+      - vendor:/var/www/html/vendor
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://localhost:8000
+      DB_CONNECTION: sqlite
+      DB_DATABASE: database/database.sqlite
+      AI_PROVIDER: ollama
+      OLLAMA_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: llama3.1
+      TESSERACT_LANG: pol+eng
+      PDFTOTEXT_PATH: /usr/bin/pdftotext
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  vendor:

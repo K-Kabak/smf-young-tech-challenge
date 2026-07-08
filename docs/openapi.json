@@ -1,0 +1,154 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SMF Young Tech Challenge API",
+    "version": "1.0.0",
+    "description": "REST API for invoice CRUD, file upload, OCR and AI-assisted extraction."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8000/api"
+    }
+  ],
+  "paths": {
+    "/invoices": {
+      "get": {
+        "summary": "List invoices",
+        "responses": {
+          "200": {
+            "description": "Paginated invoice list"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create an invoice manually",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvoiceInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Created invoice"
+          },
+          "422": {
+            "description": "Validation error"
+          }
+        }
+      }
+    },
+    "/invoices/upload": {
+      "post": {
+        "summary": "Upload invoice or receipt file",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": ["file"],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "PDF, JPG or PNG file, max 10 MB"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Invoice processed successfully"
+          },
+          "422": {
+            "description": "Validation or OCR error"
+          }
+        }
+      }
+    },
+    "/invoices/{invoice}": {
+      "get": {
+        "summary": "Show invoice",
+        "parameters": [{"$ref": "#/components/parameters/InvoiceId"}],
+        "responses": {"200": {"description": "Invoice details"}, "404": {"description": "Not found"}}
+      },
+      "patch": {
+        "summary": "Update invoice",
+        "parameters": [{"$ref": "#/components/parameters/InvoiceId"}],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {"$ref": "#/components/schemas/InvoiceInput"}
+            }
+          }
+        },
+        "responses": {"200": {"description": "Updated invoice"}, "422": {"description": "Validation error"}}
+      },
+      "delete": {
+        "summary": "Delete invoice",
+        "parameters": [{"$ref": "#/components/parameters/InvoiceId"}],
+        "responses": {"204": {"description": "Deleted"}}
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "InvoiceId": {
+        "name": "invoice",
+        "in": "path",
+        "required": true,
+        "schema": {"type": "integer"}
+      }
+    },
+    "schemas": {
+      "InvoiceInput": {
+        "type": "object",
+        "required": ["contractor"],
+        "properties": {
+          "number": {"type": "string", "nullable": true},
+          "issued_at": {"type": "string", "format": "date", "nullable": true},
+          "ocr_text": {"type": "string", "nullable": true},
+          "contractor": {
+            "type": "object",
+            "required": ["name"],
+            "properties": {
+              "name": {"type": "string"},
+              "nip": {"type": "string", "nullable": true},
+              "address": {"type": "string", "nullable": true}
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name"],
+              "properties": {
+                "name": {"type": "string"},
+                "quantity": {"type": "number"},
+                "unit_price": {"type": "number", "nullable": true},
+                "total": {"type": "number", "nullable": true},
+                "currency": {"type": "string", "default": "PLN"}
+              }
+            }
+          },
+          "payment": {
+            "type": "object",
+            "properties": {
+              "amount": {"type": "number", "nullable": true},
+              "currency": {"type": "string", "default": "PLN"},
+              "method": {"type": "string", "nullable": true},
+              "paid_at": {"type": "string", "format": "date", "nullable": true}
+            }
+          }
+        }
+      }
+    }
+  }
+}
