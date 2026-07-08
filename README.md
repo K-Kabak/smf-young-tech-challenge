@@ -12,6 +12,7 @@ The API will be available at `http://localhost:8000/api`.
 
 Useful endpoints:
 
+- Upload UI: `http://localhost:8000`
 - Swagger UI: `http://localhost:8000/api/documentation`
 - OpenAPI JSON: `http://localhost:8000/api/openapi.json`
 - Invoice list: `GET http://localhost:8000/api/invoices`
@@ -56,6 +57,7 @@ If `pdftotext` is installed in a non-standard location, set `PDFTOTEXT_PATH` in 
 ## Architecture
 
 - `routes/api.php` exposes public REST endpoints for invoice CRUD, upload and documentation.
+- `routes/web.php` exposes a small upload UI at `/` for manually sending PDF/JPG/PNG invoices.
 - `InvoiceTextExtractor` extracts text from PDF with `smalot/pdfparser`, falls back to `spatie/pdf-to-text`, and uses `thiagoalessio/tesseract_ocr` for images.
 - `InvoiceExtractionAgent` tries Ollama when `AI_PROVIDER=ollama`; invalid responses or connection errors fall back to `InvoiceFallbackParser`.
 - `InvoicePersister` stores extracted contractor, invoice, item and payment data in SQLite in one transaction.

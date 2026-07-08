@@ -12,6 +12,7 @@ services:
       APP_URL: http://localhost:8000
       DB_CONNECTION: sqlite
       DB_DATABASE: database/database.sqlite
+      SESSION_DRIVER: file
       AI_PROVIDER: ollama
       OLLAMA_URL: http://host.docker.internal:11434
       OLLAMA_MODEL: llama3.1
