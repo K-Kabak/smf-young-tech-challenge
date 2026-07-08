@@ -1,5 +1,9 @@
 # SMF Young Tech Challenge
 
+## Opis Repozytorium
+
+Publiczne repozytorium z aplikacją Laravel do przetwarzania faktur i paragonów. Projekt prezentuje pełny przepływ backendowy: CRUD faktur, upload plików PDF/JPG/PNG, zapis pliku na serwerze, ekstrakcję tekstu OCR z użyciem narzędzi open-source, prostego agenta AI do kategoryzacji danych oraz zapis wyników w SQLite. Aplikacja zawiera REST API z dokumentacją Swagger/OpenAPI, prosty interfejs uploadu, konfigurację Docker i testy automatyczne.
+
 Prosta aplikacja Laravel przygotowana jako zadanie wstępne. Projekt umożliwia przesyłanie faktur lub paragonów w formacie PDF/JPG/PNG, wykonuje OCR przy użyciu rozwiązań open-source, przetwarza odczytany tekst przez prostego agenta AI i zapisuje ustrukturyzowane dane w bazie SQLite.
 
 Repozytorium zawiera REST API, dokumentację Swagger/OpenAPI, prosty interfejs uploadu, Docker oraz testy.
