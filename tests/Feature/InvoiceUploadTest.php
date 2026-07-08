@@ -64,7 +64,7 @@ class InvoiceUploadTest extends TestCase
         ]);
 
         $response
-            ->assertOk()
+            ->assertCreated()
             ->assertJsonPath('data.status', 'processed')
             ->assertJsonPath('data.contractor.nip', '1234567890')
             ->assertJsonPath('data.items.0.total', 246)

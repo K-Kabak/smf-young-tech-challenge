@@ -18,7 +18,7 @@ class InvoiceFallbackParser
                 'nip' => $this->detectNip($normalized),
             ],
             'invoice' => [
-                'number' => $this->match('/(?:faktura|invoice|nr|number)[:\s#-]+([A-Z0-9\/\-]+)\b/i', $normalized),
+                'number' => $this->detectInvoiceNumber($normalized),
                 'issued_at' => $this->detectDate($normalized),
             ],
             'items' => $this->detectItems($normalized, $currency),
@@ -66,6 +66,12 @@ class InvoiceFallbackParser
         $nip = $this->match('/(?:NIP|VAT ID|Tax ID)[:\s]*([A-Z]{0,2}[\d\-\s]{10,15})/iu', $text);
 
         return $nip ? preg_replace('/\s+/', '', $nip) : null;
+    }
+
+    private function detectInvoiceNumber(string $text): ?string
+    {
+        return $this->match('/(?:faktura|invoice)\s*(?:nr|no|number)?[:\s#-]+([A-Z0-9\/\-]+)\b/iu', $text)
+            ?? $this->match('/(?:nr|number)[:\s#-]+([A-Z0-9\/\-]+)\b/iu', $text);
     }
 
     private function detectDate(string $text): ?string

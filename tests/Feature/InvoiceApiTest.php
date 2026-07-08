@@ -36,7 +36,7 @@ class InvoiceApiTest extends TestCase
         ];
 
         $createdId = $this->postJson('/api/invoices', $payload)
-            ->assertOk()
+            ->assertCreated()
             ->assertJsonPath('data.number', 'FV/1/2026')
             ->assertJsonPath('data.contractor.name', 'Demo Sp. z o.o.')
             ->json('data.id');

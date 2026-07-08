@@ -1,13 +1,17 @@
 /.phpunit.cache
+/.phpunit.result.cache
 /.env
 /vendor
 /node_modules
+/bootstrap/cache/*
 /storage/app/private/*
 /storage/framework/cache/*
 /storage/framework/sessions/*
+/storage/framework/testing/*
 /storage/framework/views/*
 /storage/logs/*
 /database/database.sqlite
+!/bootstrap/cache/.gitkeep
 !/storage/app/private/.gitkeep
 !/storage/framework/cache/.gitkeep
 !/storage/framework/sessions/.gitkeep

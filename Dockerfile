@@ -25,8 +25,10 @@ COPY . .
 RUN composer install --no-interaction --prefer-dist \
     && cp -n .env.example .env \
     && touch database/database.sqlite \
+    && mkdir -p bootstrap/cache storage/app/private storage/framework/cache storage/framework/sessions storage/framework/views storage/logs \
+    && chmod -R 775 bootstrap/cache storage database \
     && php artisan key:generate --ansi \
-    && php artisan storage:link || true
+    && (php artisan storage:link || true)
 
 EXPOSE 8000
 
